@@ -292,6 +292,14 @@ h2 {
     grid-template-columns: 128px 1fr;
     gap: 16px;
   }
+  /* On phones the description runs full width under the image and button */
+  .work-body > div {
+    display: contents;
+  }
+  .work-body .description {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
 }
 
 /* Very narrow phones: button goes under the image */
@@ -328,3 +336,9 @@ h2 {
     font-size: 15px;
   }
 }
+
+/* Space between the button and its description */
+.description {
+  margin: 16px 0 0;
+}
+
