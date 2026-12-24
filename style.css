@@ -116,9 +116,15 @@ a {
   background: var(--cream);
 }
 
+/* The photo is positioned out of flow so it can't stretch the circle:
+   Safari otherwise grows the frame to fit the zoomed photo, making an oval */
 .portrait img {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: block;
   width: 140%;
+  max-width: none;
   height: auto;
   margin: -16% 0 0 -20%;
 }
