@@ -220,7 +220,8 @@ header a[aria-current] {
     border-width: 4px;
   }
   .home main {
-    margin-top: 84px;
+    /* grows with the headshot, which is sized from the band width */
+    margin-top: calc(25% + 16px);
   }
 }
 
