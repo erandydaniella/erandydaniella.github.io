@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="60" viewBox="0 0 300 60" preserveAspectRatio="none">
+  <!-- Watercolor wash behind a home page button: soft edges, pooled pigment,
+       a darker rim where the paint dried, and fine paper granulation -->
+  <defs>
+    <filter id="wash" x="-5%" y="-25%" width="110%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="3" seed="3" result="edgeNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="7" xChannelSelector="R" yChannelSelector="G" result="ragged"/>
+      <feGaussianBlur in="ragged" stdDeviation="0.7" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="8" result="pool"/>
+      <feColorMatrix in="pool" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75" result="poolAlpha"/>
+      <feComposite in="soft" in2="poolAlpha" operator="in" result="pooled"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="12" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.25" result="grainAlpha"/>
+      <feComposite in="pooled" in2="grainAlpha" operator="in"/>
+    </filter>
+    <filter id="rim" x="-5%" y="-25%" width="110%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="3" seed="3" result="edgeNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="7" xChannelSelector="R" yChannelSelector="G" result="ragged"/>
+      <feGaussianBlur in="ragged" stdDeviation="0.9"/>
+    </filter>
+  </defs>
+  <path d="M16 13 C60 8 120 11 170 9 S258 8 285 14 C292 25 290 38 284 47 C230 52 160 50 100 52 S32 52 15 46 C9 36 10 23 16 13Z" fill="#a4373a" fill-opacity="0.5" filter="url(#wash)"/>
+  <path d="M16 13 C60 8 120 11 170 9 S258 8 285 14 C292 25 290 38 284 47 C230 52 160 50 100 52 S32 52 15 46 C9 36 10 23 16 13Z" fill="#b8573f" fill-opacity="0.18" filter="url(#wash)" transform="translate(6 2) scale(0.96 0.92)"/>
+  <path d="M16 13 C60 8 120 11 170 9 S258 8 285 14 C292 25 290 38 284 47 C230 52 160 50 100 52 S32 52 15 46 C9 36 10 23 16 13Z" fill="none" stroke="#7a2428" stroke-opacity="0.45" stroke-width="1.8" filter="url(#rim)"/>
+</svg>
