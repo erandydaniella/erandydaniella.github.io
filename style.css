@@ -254,10 +254,14 @@ h2 {
   margin-top: 20px;
 }
 
+/* Every event photo gets the same 3:2 shape, cropped to fit,
+   so each pair lines up even when photos have different shapes */
 .photos img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }
 
 .photos img:first-child {
