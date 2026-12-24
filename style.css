@@ -263,3 +263,68 @@ h2 {
 .photos img:first-child {
   grid-column: 1 / -1;
 }
+
+/* Portfolio page: title, then the first page as a small image beside its link and description */
+.work {
+  margin-bottom: 56px;
+}
+
+.work-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.work-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 1px 4px rgba(42, 29, 22, 0.25);
+}
+
+.work-body p:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 480px) {
+  .work-body {
+    grid-template-columns: 128px 1fr;
+    gap: 16px;
+  }
+}
+
+/* Very narrow phones: button goes under the image */
+@media (max-width: 370px) {
+  .work-body {
+    grid-template-columns: 160px;
+  }
+}
+
+/* "Open the PDF" buttons: plain outlined buttons that fill on hover */
+.pdf-button {
+  display: inline-block;
+  padding: 7px 16px;
+  border: 2px solid var(--red);
+  border-radius: 3px;
+  background: rgba(244, 228, 188, 0.6);
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--red);
+  transition: background 0.15s, color 0.15s;
+}
+
+.pdf-button:hover,
+.pdf-button:focus-visible {
+  background: var(--red);
+  color: var(--cream);
+}
+
+@media (max-width: 480px) {
+  .pdf-button {
+    padding: 6px 12px;
+    font-size: 15px;
+  }
+}
